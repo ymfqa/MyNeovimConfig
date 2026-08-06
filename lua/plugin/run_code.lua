@@ -38,6 +38,7 @@ local extra_command = {
 	-- ["vue"] = { "npm run tauri dev" },
 	["vue"] = { "pnpm dev" },
 	["html"] = { "npx serve" },
+	["rs"] = { "cargo run" },
 }
 
 function M.run_code_f(n)

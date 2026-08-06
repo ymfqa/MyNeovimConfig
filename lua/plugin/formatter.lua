@@ -20,10 +20,12 @@ require("conform").setup({
 		go = { "gofumpt" },
 		qml = { "qmlformat" },
 		kdl = { "kdlfmt" },
+		sh = { "shfmt" },
+		toml = { "taplo" },
 	},
-	format_on_save = {
-		timeout_ms = 3000,
-	},
+	-- format_on_save = {
+	-- 	timeout_ms = 3000,
+	-- },
 	-- stop_after_first = true,
 })
 
@@ -32,6 +34,12 @@ require("conform").formatters.prettier = {
 	prepend_args = {
 		"--tab-width",
 		"4",
+	},
+}
+require("conform").formatters.yamlfmt = {
+	prepend_args = {
+		"-formatter",
+		"indent=4",
 	},
 }
 require("conform").formatters["clang-format"] = {

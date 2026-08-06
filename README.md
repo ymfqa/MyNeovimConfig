@@ -2,7 +2,7 @@
 
 使用了lazy.nvim作为包管理器,自己写的小插件去运行代码
 F5运行,F9拓展运行(其实就是同一个文件类型两种执行命令)
-目前支持的语言:
+目前支持的语言/框架:
 - python
 - c/c++
 - java
@@ -14,9 +14,12 @@ F5运行,F9拓展运行(其实就是同一个文件类型两种执行命令)
 - C#
 - lua
 - dart/flutter
-- rust(目前有问题)
+- rust
+- docker(似乎有点问题)
+- k8s
+- helm
+- markdown
 
-对于docker file,markdown也有插件支持
 可以在启动时自动安装未安装的lsp和formatter,此功能默认开启,可以关闭
 去配置根目录的config.json,可以关闭
 
@@ -46,3 +49,6 @@ sudo pacman -S lazygit
 sudo apt install lazygit
 
 ```
+
+### 目前treesitter需要安装cli，具体可以参考
+[treesitter cli的readme](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md)

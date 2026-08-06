@@ -23,13 +23,18 @@ local lsp_list = {
 	"omnisharp",
 	"tailwindcss",
 	"gopls",
-	"dockerls",
+	"docker_language_server",
 	"vue_ls",
 	"vtsls",
 	"dartls",
 	"hyprls",
 	"qmlls",
+	"yamlls",
 	"somesass_ls",
+	"helm_ls",
+	"bashls",
+	"taplo",
+	"jsonls",
 }
 local ensure_list = {
 	--语言服务器
@@ -43,12 +48,17 @@ local ensure_list = {
 	"omnisharp",
 	"tailwindcss-language-server",
 	"gopls",
-	"dockerfile-language-server",
+	"docker-language-server",
 	"vue-language-server",
 	"vtsls",
 	"hyprls",
 	"some-sass-language-server",
+	"yaml-language-server",
 	"qmlls",
+	"helm-ls",
+	"bash-language-server",
+	"taplo",
+	"json-lsp",
 	--格式化程序
 	"black",
 	"stylua",
@@ -59,6 +69,7 @@ local ensure_list = {
 	"yamlfmt",
 	"gofumpt",
 	"clang-format",
+	"shfmt",
 }
 local function install()
 	local mr = require("mason-registry")
@@ -165,6 +176,65 @@ vim.lsp.config("gopls", {
 		gopls = {
 			analyses = { unusedparams = true },
 			staticcheck = true,
+		},
+	},
+})
+-- 配一下k8s
+vim.lsp.config("yamlls", {
+	cmd = function(dispatchers, config)
+		local cmd = "yaml-language-server"
+		if (config or {}).root_dir then
+			local local_cmd = vim.fs.joinpath(config.root_dir, "node_modules/.bin", cmd)
+			if vim.fn.executable(local_cmd) == 1 then
+				cmd = local_cmd
+			end
+		end
+		return vim.lsp.rpc.start({ cmd, "--stdio" }, dispatchers)
+	end,
+	filetypes = { "yaml", "yaml.docker-compose", "yaml.gitlab", "yaml.helm-values" },
+	root_markers = { ".git" },
+	on_init = function(client)
+		client.server_capabilities.documentFormattingProvider = true
+	end,
+	settings = {
+		yaml = {
+			format = { enable = true },
+			schemas = {
+				kubernetes = "k8s-*.yaml",
+			},
+		},
+	},
+})
+-- 配一下docker
+vim.lsp.config("docker_language_server", {
+	cmd = { "docker-language-server", "start", "--stdio" },
+	filetypes = { "dockerfile", "yaml.docker-compose" },
+	get_language_id = function(_, ftype)
+		if ftype == "yaml.docker-compose" or ftype:lower():find("ya?ml") then
+			return "dockercompose"
+		else
+			return ftype
+		end
+	end,
+	root_markers = {
+		"Dockerfile",
+		"docker-compose.yaml",
+		"docker-compose.yml",
+		"compose.yaml",
+		"compose.yml",
+		"docker-bake.json",
+		"docker-bake.hcl",
+		"docker-bake.override.json",
+		"docker-bake.override.hcl",
+	},
+})
+-- 配一下helm
+vim.lsp.config("helm_ls", {
+	settings = {
+		["helm-ls"] = {
+			yamlls = {
+				path = "yaml-language-server",
+			},
 		},
 	},
 })

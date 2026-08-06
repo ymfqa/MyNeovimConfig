@@ -36,16 +36,16 @@ return function()
 			header = vim.split(logo, "\n"),
 			center = {
 				{
-					action = "ene | startinsert",
-					desc = " New File",
-					icon = " ",
-					key = "n",
-				},
-				{
 					action = ":lua require('fzf-lua').oldfiles()",
 					desc = " Recent File",
 					icon = " ",
 					key = "r",
+				},
+				{
+					action = "ene | startinsert",
+					desc = " New File",
+					icon = " ",
+					key = "n",
 				},
 				{
 					action = ":lua require('fzf-lua').files()",

@@ -25,6 +25,7 @@ local tresitter_list = {
 	"yaml",
 	"dockerfile",
 	"desktop",
+	"helm",
 }
 --上流哪个神人整出来的break change，还得专门整这么多行才能高亮
 vim.api.nvim_create_autocmd("FileType", {

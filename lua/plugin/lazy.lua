@@ -41,6 +41,7 @@ local plugins = {
 	"LunarVim/bigfile.nvim", --大文件自动禁用lsp等东西
 	"chrisgrieser/nvim-scissors", -- 新增代码片段
 	"MagicDuck/grug-far.nvim", --关键词搜索插件
+	"qvalentin/helm-ls.nvim", --helm插件，这群东西全是yaml真恶心啊
 	{ "nvim-treesitter/nvim-treesitter", lazy = false, build = ":TSUpdate" }, --语法高亮
 	{ "akinsho/bufferline.nvim", version = "*", dependencies = "nvim-tree/nvim-web-devicons" }, --标签页
 	--lsp三件套
