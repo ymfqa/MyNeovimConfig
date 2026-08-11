@@ -136,6 +136,15 @@ local plugins = {
 			"kevinhwang91/promise-async",
 		},
 	},
+	{
+		"stevearc/aerial.nvim", --代码大纲插件
+		opts = {},
+		-- Optional dependencies
+		dependencies = {
+			"nvim-treesitter/nvim-treesitter",
+			"nvim-tree/nvim-web-devicons",
+		},
+	},
 }
 
 -- 启动 lazy.nvim

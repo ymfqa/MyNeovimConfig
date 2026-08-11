@@ -13,7 +13,7 @@ vim.keymap.set("n", "<leader>nh", ":nohl<CR>", { desc = "取消高亮" })
 --格式化
 vim.keymap.set("n", "<leader>fc", require("conform").format, { desc = "格式化" })
 --保存
-vim.keymap.set("n", "<C-s>", ":lua require(\"conform\").format()<CR>:w<CR>", { desc = "保存" })
+vim.keymap.set("n", "<C-s>", ':lua require("conform").format()<CR>:w<CR>', { desc = "保存" })
 --打开mason
 vim.keymap.set("n", "<leader>ms", ":Mason<CR>", { desc = "打开mason" })
 --打开lazy.nvim
@@ -49,10 +49,10 @@ vim.keymap.set("n", "<leader>ff", fzf.files, { desc = "打开搜索框" })
 vim.keymap.set("n", "<leader>fk", ":GrugFar<CR>", { desc = "打开关键词搜索" })
 --lsp快捷键
 vim.keymap.set("n", "gd", vim.lsp.buf.definition, { desc = "跳转到定义" })
-vim.keymap.set("n", "gh", vim.lsp.buf.hover, { desc = "跳转到" })
-vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = "跳转到" })
-vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "跳转到" })
-vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = "跳转到" })
+vim.keymap.set("n", "gh", vim.lsp.buf.hover, { desc = "悬浮查看信息" })
+vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { desc = "跳转到声明" })
+vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "跳转到实现" })
+vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = "跳转到引用" })
 --打开旧文件
 vim.keymap.set("n", "<leader>rf", fzf.oldfiles, { desc = "打开历史文件" })
 --打开一个终端
