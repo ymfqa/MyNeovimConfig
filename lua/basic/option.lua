@@ -40,10 +40,9 @@ vim.opt.termguicolors = true
 vim.opt.signcolumn = "yes"
 --设置历史文件数量
 --'1000：将最近文件记录的最大数量增加到 1000 条。
--- <50：保存小于 50 KB 的寄存器内容。
--- s10：保存 10 KB 的搜索历史。
+-- <500：保存行数
 -- h：禁用高亮历史记录（可选）。
-vim.o.shada = "'1000,<50,s10,h"
+vim.o.shada = "'1000,<500,h"
 --判断操作系统并更改默认终端
 local which_os = vim.fn.has("unix")
 -- 看是不是win
