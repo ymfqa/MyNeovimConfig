@@ -38,7 +38,7 @@ local plugins = {
 	"stevearc/conform.nvim", --格式化代码插件
 	"max397574/colortils.nvim", --快速输入颜色
 	"brenoprata10/nvim-highlight-colors", --给颜色值提供背景色
-	"LunarVim/bigfile.nvim", --大文件自动禁用lsp等东西
+	"pteroctopus/faster.nvim", --大文件自动禁用lsp等东西
 	"chrisgrieser/nvim-scissors", -- 新增代码片段
 	"MagicDuck/grug-far.nvim", --关键词搜索插件
 	"qvalentin/helm-ls.nvim", --helm插件，这群东西全是yaml真恶心啊

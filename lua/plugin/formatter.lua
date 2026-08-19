@@ -7,6 +7,8 @@ require("conform").setup({
 		html = { "prettier" },
 		htmldjango = { "prettier" },
 		vue = { "prettier" },
+		javascriptreact = { "prettier" },
+		typescriptreact = { "prettier" },
 		yaml = { "yamlfmt" },
 		dart = { "dart_format" },
 		java = { "clang-format" },

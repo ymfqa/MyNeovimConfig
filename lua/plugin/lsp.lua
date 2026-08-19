@@ -63,7 +63,7 @@ local ensure_list = {
 	"black",
 	"stylua",
 	"prettier",
-	"rustfmt",
+	-- "rustfmt",
 	"fixjson",
 	"xmlformatter",
 	"yamlfmt",

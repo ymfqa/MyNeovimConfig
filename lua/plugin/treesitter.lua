@@ -6,6 +6,8 @@ local tresitter_list = {
 	"cpp",
 	"javascript",
 	"typescript",
+	"tsx",
+	"jsx",
 	"json",
 	"lua",
 	"python",
