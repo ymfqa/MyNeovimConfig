@@ -12,10 +12,22 @@ function M.read_config()
 		print("打开file失败:", vim.fn.stdpath("config") .. sep .. "config.json")
 		return
 	end
+	file:seek("set")
 	local content = file:read("a")
 	file:close()
 	local data = vim.json.decode(content)
 	M.data = data
+end
+--读取配置
+function M.write_config()
+	local file = io.open(vim.fn.stdpath("config") .. sep .. "config.json", "w")
+	if not file then
+		print("打开file失败:", vim.fn.stdpath("config") .. sep .. "config.json")
+		return
+	end
+	file:write(vim.json.encode(M.data))
+	file:close()
+	M.read_config()
 end
 --实际调用
 M.read_config()

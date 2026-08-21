@@ -17,7 +17,11 @@ local options = {
 
 local M = {}
 
-local function choose_theme(theme)
+local function change_theme(theme)
+	-- 持久化存储
+	local config = require("basic.config")
+	config.data["theme"] = theme
+	config.write_config()
 	vim.cmd("colorscheme " .. theme)
 end
 
@@ -27,7 +31,8 @@ function M.choose_theme()
 		format_item = function(item)
 			return item
 		end,
-	}, choose_theme)
+	}, change_theme)
 end
-choose_theme("tokyonight")
+-- 读取并使用主题
+vim.cmd("colorscheme " .. require("basic.config").data["theme"])
 return M

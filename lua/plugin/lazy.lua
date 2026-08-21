@@ -27,7 +27,7 @@ local plugins = {
 	"olimorris/onedarkpro.nvim", --onedarkpro主题
 	"catppuccin/nvim", --卡布奇诺主题
 	--功能插件
-	"smoka7/hop.nvim", -- 快速跳转词汇
+	-- "smoka7/hop.nvim", -- 快速跳转词汇
 	"nvim-lualine/lualine.nvim", -- 状态栏
 	"nvim-tree/nvim-tree.lua", -- 文档树
 	"nvim-tree/nvim-web-devicons", --文档树图标
@@ -46,9 +46,9 @@ local plugins = {
 	{ "akinsho/bufferline.nvim", version = "*", dependencies = "nvim-tree/nvim-web-devicons" }, --标签页
 	--lsp三件套
 	{
-		"williamboman/mason.nvim", --安装lsp服务
+		"williamboman/mason.nvim", --安装lsp/formatter服务
 		"williamboman/mason-lspconfig.nvim", -- 这个相当于mason.nvim和lspconfig的桥梁
-		"neovim/nvim-lspconfig", --配置lsp服务
+		"neovim/nvim-lspconfig", --配置lsp默认服务，新版本已经不需要它来直接配置lsp了
 	},
 	--cmp三件套
 	-- {
