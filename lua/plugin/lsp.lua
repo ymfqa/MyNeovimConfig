@@ -154,6 +154,8 @@ vim.lsp.config("basedpyright", {
 					reportUnknownVariableType = "none",
 					-- 忽略没有类型注释
 					reportMissingParameterType = "none",
+					-- 忽略相对导入错误
+					reportImplicitRelativeImport = "none",
 				},
 				useLibraryCodeForTypes = true,
 			},

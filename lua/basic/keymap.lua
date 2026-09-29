@@ -12,8 +12,10 @@ vim.keymap.set("n", "<leader>sh", "<C-w>s", { desc = "垂直分割窗口" }) -- 
 vim.keymap.set("n", "<leader>nh", ":nohl<CR>", { desc = "取消高亮" })
 --格式化
 vim.keymap.set("n", "<leader>fc", require("conform").format, { desc = "格式化" })
+vim.keymap.set("n", "<C-f>", require("conform").format, { desc = "格式化" })
 --保存
-vim.keymap.set("n", "<C-s>", ':lua require("conform").format()<CR>:w<CR>', { desc = "保存" })
+-- vim.keymap.set("n", "<C-s>", ':lua require("conform").format()<CR>:w<CR>', { desc = "保存" })
+vim.keymap.set("n", "<C-s>", ":w<CR>", { desc = "保存" })
 --打开mason
 vim.keymap.set("n", "<leader>ms", ":Mason<CR>", { desc = "打开mason" })
 --打开lazy.nvim
