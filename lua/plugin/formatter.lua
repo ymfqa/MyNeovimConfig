@@ -24,6 +24,7 @@ require("conform").setup({
 		kdl = { "kdlfmt" },
 		sh = { "shfmt" },
 		toml = { "taplo" },
+		sql = { "sql_formatter" },
 	},
 	-- format_on_save = {
 	-- 	timeout_ms = 3000,
@@ -48,5 +49,11 @@ require("conform").formatters["clang-format"] = {
 	prepend_args = {
 		"--style",
 		"{BasedOnStyle: Google , IndentWidth: 4}",
+	},
+}
+require("conform").formatters["sql_formatter"] = {
+	prepend_args = {
+		"--config",
+		'{"keywordCase": "upper","tabWidth": 4}',
 	},
 }

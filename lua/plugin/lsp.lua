@@ -11,7 +11,6 @@ require("mason").setup({
 require("mason-lspconfig").setup({
 	automatic_enable = false,
 })
--- 检查必要的lsp和formatter安装了没有,没安装就安上
 local lsp_list = {
 	"lua_ls",
 	"basedpyright",
@@ -27,7 +26,6 @@ local lsp_list = {
 	"vue_ls",
 	"vtsls",
 	"dartls",
-	"hyprls",
 	"qmlls",
 	"yamlls",
 	"somesass_ls",
@@ -35,7 +33,9 @@ local lsp_list = {
 	"bashls",
 	"taplo",
 	"jsonls",
+	"sqls",
 }
+-- 检查必要的lsp和formatter安装了没有,没安装就安上
 local ensure_list = {
 	--语言服务器
 	"lua-language-server",
@@ -51,7 +51,6 @@ local ensure_list = {
 	"docker-language-server",
 	"vue-language-server",
 	"vtsls",
-	"hyprls",
 	"some-sass-language-server",
 	"yaml-language-server",
 	"qmlls",
@@ -59,6 +58,7 @@ local ensure_list = {
 	"bash-language-server",
 	"taplo",
 	"json-lsp",
+	"sqls",
 	--格式化程序
 	"black",
 	"stylua",
@@ -70,6 +70,7 @@ local ensure_list = {
 	"gofumpt",
 	"clang-format",
 	"shfmt",
+	"sql-formatter",
 }
 local function install()
 	local mr = require("mason-registry")
@@ -156,6 +157,8 @@ vim.lsp.config("basedpyright", {
 					reportMissingParameterType = "none",
 					-- 忽略相对导入错误
 					reportImplicitRelativeImport = "none",
+					-- 泛型错误降级成警告
+					reportMissingTypeArgument = "warning",
 				},
 				useLibraryCodeForTypes = true,
 			},
@@ -239,6 +242,11 @@ vim.lsp.config("helm_ls", {
 			},
 		},
 	},
+})
+-- sqls对应本项目的连接
+vim.lsp.config("sqls", {
+	root_markers = { ".git", "config.yml" },
+	cmd = { "sqls", "-config", "./config.yml" },
 })
 
 --启动所有的lsp

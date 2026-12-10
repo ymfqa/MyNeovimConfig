@@ -19,6 +19,7 @@ F5运行,F9拓展运行(其实就是同一个文件类型两种执行命令)
 - k8s
 - helm
 - markdown
+- SQL
 
 可以在启动时自动安装未安装的lsp和formatter,此功能默认开启,可以关闭
 去配置根目录的config.json,可以关闭
