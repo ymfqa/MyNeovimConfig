@@ -59,12 +59,12 @@ return function()
 					icon = " ",
 					key = "c",
 				},
-				{
-					action = "Lazy",
-					desc = " Lazy",
-					icon = "󰒲 ",
-					key = "l",
-				},
+				-- {
+				-- 	action = "Lazy",
+				-- 	desc = " Lazy",
+				-- 	icon = "󰒲 ",
+				-- 	key = "l",
+				-- },
 				{
 					action = "Mason",
 					desc = " Mason",
@@ -78,13 +78,13 @@ return function()
 					key = "q",
 				},
 			},
-			footer = function()
-				local stats = require("lazy").stats()
-				local ms = (math.floor(stats.startuptime * 100 + 0.5) / 100)
-				return {
-					"⚡ Neovim loaded " .. stats.loaded .. "/" .. stats.count .. " plugins in " .. ms .. "ms",
-				}
-			end,
+			-- footer = function()
+			-- 	local stats = require("lazy").stats()
+			-- 	local ms = (math.floor(stats.startuptime * 100 + 0.5) / 100)
+			-- 	return {
+			-- 		"⚡ Neovim loaded " .. stats.loaded .. "/" .. stats.count .. " plugins in " .. ms .. "ms",
+			-- 	}
+			-- end,
 		},
 	}
 	for _, button in ipairs(opts.config.center) do
@@ -93,15 +93,15 @@ return function()
 	end
 
 	-- close Lazy and re-open when the dashboard is ready
-	if vim.o.filetype == "lazy" then
-		vim.cmd.close()
-		vim.api.nvim_create_autocmd("User", {
-			pattern = "DashboardLoaded",
-			callback = function()
-				require("lazy").show()
-			end,
-		})
-	end
+	-- if vim.o.filetype == "lazy" then
+	-- 	vim.cmd.close()
+	-- 	vim.api.nvim_create_autocmd("User", {
+	-- 		pattern = "DashboardLoaded",
+	-- 		callback = function()
+	-- 			require("lazy").show()
+	-- 		end,
+	-- 	})
+	-- end
 
 	return opts
 end

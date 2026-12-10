@@ -1,4 +1,5 @@
-require("plugin.lazy")
+-- require("plugin.lazy")
+require("plugin.plugin")
 require("basic.option")
 require("basic.keymap")
 require("basic.config")
