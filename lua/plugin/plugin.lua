@@ -24,8 +24,8 @@ local plugins = {
 	"chrisgrieser/nvim-scissors", -- 新增代码片段
 	"MagicDuck/grug-far.nvim", --关键词搜索插件
 	"qvalentin/helm-ls.nvim", --helm插件，这群东西全是yaml真恶心啊
-	{ src = "nvim-treesitter/nvim-treesitter", lazy = false, build = ":TSUpdate" }, --语法高亮
-	{ src = "akinsho/bufferline.nvim", version = "*", dependencies = { "nvim-tree/nvim-web-devicons" } }, --标签页
+	{ src = "nvim-treesitter/nvim-treesitter" }, --语法高亮
+	{ src = "akinsho/bufferline.nvim", dependencies = { "nvim-tree/nvim-web-devicons" } }, --标签页
 	--lsp三件套
 	"williamboman/mason.nvim", --安装lsp/formatter服务
 	"williamboman/mason-lspconfig.nvim", -- 这个相当于mason.nvim和lspconfig的桥梁
@@ -55,23 +55,12 @@ local plugins = {
 	},
 	{
 		src = "windwp/nvim-autopairs", --括号自动补全
-		event = "InsertEnter",
-		config = true,
 	},
 	{
 		src = "nvimdev/dashboard-nvim", --开始页
-		event = "VimEnter",
-		opts = require("plugin.dashboard"),
 		dependencies = { "nvim-tree/nvim-web-devicons" },
 	},
-	{
-		src = "folke/which-key.nvim", --查看快捷键
-		event = "VeryLazy",
-		init = function()
-			vim.o.timeout = true
-			vim.o.timeoutlen = 300
-		end,
-	},
+	"folke/which-key.nvim", --查看快捷键
 	{
 		src = "folke/noice.nvim", --通知插件,兼顾命令行美化
 		dependencies = {
@@ -81,10 +70,6 @@ local plugins = {
 	},
 	{
 		src = "MeanderingProgrammer/render-markdown.nvim", --md预览
-		opts = {
-			file_types = { "markdown", "Avante" },
-		},
-		ft = { "markdown", "Avante" },
 		dependencies = { "nvim-treesitter/nvim-treesitter", "echasnovski/mini.nvim" },
 	},
 	{
@@ -93,14 +78,6 @@ local plugins = {
 	},
 	{
 		src = "kdheepak/lazygit.nvim", --lazygit支持
-		lazy = true,
-		cmd = {
-			"LazyGit",
-			"LazyGitConfig",
-			"LazyGitCurrentFile",
-			"LazyGitFilter",
-			"LazyGitFilterCurrentFile",
-		},
 		dependencies = {
 			"nvim-lua/plenary.nvim",
 		},
@@ -120,21 +97,39 @@ local plugins = {
 	},
 }
 local pack_plugins = {}
+-- 插件开头加上github
 local function gh(x)
 	return "https://github.com/" .. x
 end
+local depend_map = {}
+local depend_list = {}
+-- 遍历插件列表
 for _, value in ipairs(plugins) do
+	-- string的直接安装
 	if type(value) == "string" then
 		table.insert(pack_plugins, gh(value))
+	-- table的解析开再安装
 	elseif type(value) == "table" then
 		local tmp_list = { src = gh(value["src"]) }
+		-- 处理依赖
 		if value["dependencies"] ~= nil then
 			tmp_list["dependencies"] = {}
+			-- 给依赖插到插件里面
 			for _, dep in ipairs(value["dependencies"]) do
 				table.insert(tmp_list["dependencies"], { src = gh(dep) })
+				-- 现在不能自动安装依赖，加到一个list里面，后面手动安装
+				if depend_map[dep] == nil then
+					depend_map[dep] = dep
+					table.insert(depend_list, gh(dep))
+				end
 			end
 		end
+		-- 插到标准的插件列表里面
 		table.insert(pack_plugins, tmp_list)
 	end
+end
+-- 依赖插到插件列表前面
+for _, value in pairs(depend_list) do
+	table.insert(pack_plugins, 1, value)
 end
 vim.pack.add(pack_plugins)
