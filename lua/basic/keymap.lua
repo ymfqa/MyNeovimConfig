@@ -57,7 +57,7 @@ vim.keymap.set("n", "gi", vim.lsp.buf.implementation, { desc = "跳转到实现"
 vim.keymap.set("n", "gr", vim.lsp.buf.references, { desc = "跳转到引用" })
 vim.keymap.set("n", "gri", vim.lsp.buf.incoming_calls, { desc = "跳转到该处被调用引用" })
 vim.keymap.set("n", "gro", vim.lsp.buf.outgoing_calls, { desc = "跳转到该处调用引用" })
-vim.keymap.set("n", "<leader>re", vim.lsp.buf.rename, { desc = "全局改名" })
+vim.keymap.set("n", "grn", vim.lsp.buf.rename, { desc = "全局改名" })
 --打开旧文件
 vim.keymap.set("n", "<leader>rf", fzf.oldfiles, { desc = "打开历史文件" })
 --打开一个终端
